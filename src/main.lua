@@ -30,8 +30,8 @@ function _init()
     palt(0,false)
     palt(14,true)
     poke(0x5f2e,1)
-    pal(11,11+128,1)
-    pal(2,3+128,1)
+    pal(10,-4,1)
+    pal(13,-5,1)
     
     px=64
     py=64
@@ -41,10 +41,9 @@ function _init()
     
     mode="idle"
     
-    walkanil={4,6} --left
-    walkanir={8,10} --right
-    walkaniu={12,14} --up
-    walkanid={0,2} --down
+    walkanih={4,6} -- horizontal (left/right)
+    walkaniu={2} --up
+    walkanid={0} --down
     
     coll={4,9,4,12}   --left
     colr={11,9,11,12} --right
@@ -59,6 +58,7 @@ function _init()
     panit=0
     paniframe=1
     pani=walkanid
+    paniflip=false
     
     lastbtn=0
     
@@ -88,7 +88,7 @@ end
 function _draw()
     tframe+=1
     map(0,0,-mapx,-mapy)
-    spr(pani[paniframe],px,py,2,2)
+    spr(pani[paniframe],px,py,2,2,paniflip)
 end
 
 function _update60()
@@ -134,14 +134,32 @@ function moveplayer()
 end
 
 function aniplayer()
- panit+=1
- if panit>=8 then
-  panit=0
-  paniframe+=1
-  if paniframe>2 then
-   paniframe=1
-  end
- end
+    panit+=1
+    
+    if panit>=8 then
+        panit=0
+
+        if #pani == 1 then
+            faniplayer()
+        else
+            saniplayer()
+        end
+    end
+end
+
+function faniplayer()
+    if paniflip then
+        paniflip = false
+    else
+        paniflip = true
+    end
+end
+
+function saniplayer()
+    paniframe+=1
+    if paniframe>2 then
+        paniframe=1
+    end
 end
 
 function checkbutts()
@@ -167,12 +185,14 @@ function checkbutts()
   col=coldr
  elseif btn(⬅️) then
   psx=-1
-  pani=walkanil
+  pani=walkanih
+  paniflip=false
   press=1
   col=coll
  elseif btn(➡️) then
   psx=1
-  pani=walkanir
+  pani=walkanih
+  paniflip=true
   press=1
   col=colr
  elseif btn(⬆️) then

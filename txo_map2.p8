@@ -1,12 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
--- the x-mas odyssey map 2
-
-cartlist = {
-    "txo.p8",
-    "txo_map2.p8"
-}
+-- the x-mas odyssey: map 2
 
 idlist = {
     "txo",
