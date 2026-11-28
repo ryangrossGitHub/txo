@@ -32,11 +32,12 @@ function _init()
     poke(0x5f2e,1)
     pal(10,-4,1)
     pal(13,-5,1)
+    pal(9,-12,1)
     
     px=64
     py=64
     
-    mapx=0
+    mapx=flr(48/16)*128
     mapy=0
     
     mode="idle"
@@ -87,6 +88,7 @@ end
 
 function _draw()
     tframe+=1
+    cls()
     map(0,0,-mapx,-mapy)
     spr(pani[paniframe],px,py,2,2,paniflip)
 end
